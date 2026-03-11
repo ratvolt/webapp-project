@@ -1,0 +1,93 @@
+﻿Meeting di Raccolta dei Requisiti col Committente 
+Foglio A: Domande e Risposte 
+Trascrivi le domande di tutti e le risposte del committente
+Domanda: 
+	Risposta:
+	cosa? 
+	Aiutare a gestire gli ordini
+	spedizione? 
+	Spedizione fa da solo, non serve
+	Volumi 
+	circa 100 ordini a settimana
+	core business? 
+	Vende pane
+	Come fanno a ordinare il pane 
+	Arrivano richieste via Whatsapp
+	perchè? 
+	per non avere il whatsapp pieno
+	info 
+	Nome, Ntel, indirizzo di consegna
+	spedizione? 
+	ogni venerdì
+	chi contatta? 
+	i clienti
+	No whatsapp? 
+	no whatsapp
+	cosa vuole 
+	una lista ordinata degli ordini, chi ha chiesto cosa e gle lo porta
+	serve parlare? 
+	non servono chat
+	menù? 
+	ogni settimana cambia
+	possono pagare sul sito? 
+	no
+	sempre stesse ricette? 
+	certe ricette sempre, certe più rare, dipende dalle scorte di farina. Non c’è sistema per gestire la quantità
+	nome attività? 
+	appane
+	elenco ingredienti? 
+	dice gli ingredienti, non la quantità
+	allergeni? 
+	no
+	flusso di lavoro attuale 
+	manda messaggi in un brodcast, a mezzanotte chiude gli ordini, ignioriamo la possibilità che non possa arrivare il pane, uno può annullare l’ordine, può capitare che i clienti non siano a casa, quindi lui manda una notifica, “sarò da lei per le xx:xx” ma non sempre. 
+Fornitori possibilmente nel software.
+	sconti? 
+	no
+	Salvare dei prestampati per stagioni ecc 
+	opzionale
+	
+
+
+
+
+
+	pizze solo intere,
+	
+
+	dividere: pizze, pane, croassant no farcito
+	
+
+	Nome pane, ingredienti,descrizione ,peso
+	tipi pane 
+	800g per tutti i pani 
+pane biango, brown shugar 7,50, artù6.5, semibiango 7.5, ponoliven 7.50, alfarro
+	tipi pizza 
+	pizza teglia romana 
+marghe 13.5, latina cipollari 14.5, 
+verdeverde15.5, rossalsiccia 14.5, tirifel
+	dove consegna? 
+	consegne solo a ts quindi solo 34000 gli altri rifiutati automaticamente 
+potrebbe comunque volere quelli fuori ts. si può scrivere un messaggio
+	gestione magazzino 
+	non c’è la gestione magazzino
+	impostazioni del cliente 
+	deve essere facilitata l’inserimento di n spedzione, ecc, sopratutto se ripetuto la richiesta
+	quando pubblica? 
+	mercoledì pubblica il menù, fino a giovedì a mezzanoitte possono arrivare richieste poi basta
+	sconti?
+	a discrezione del signor appane
+	elenco clienti?
+	si, puo modifcare i cotenuti
+
+
+	chat con clienti?
+	no. Solo appane puo madaare una nota fronte di una nota
+	ingredienti con descrizione?
+	nome nella versione piu semplice. utile per admin avere i riferimeti dell’azienda foritore
+	pagamenti?
+	fuori dal portale
+	attesa conferma ordine?
+	se l’utete ha cap fuori trieste va l’ordie in attesa. se non e registrato rifutatoa automaticamente.
+	Ci sono le immagini dei prodotti nel portale?
+	si, se non la mette emoji automatica relativa alla categoria

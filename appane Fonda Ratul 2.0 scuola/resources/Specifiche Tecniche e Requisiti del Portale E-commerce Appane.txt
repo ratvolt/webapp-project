@@ -1,0 +1,45 @@
+﻿DOCUMENTO DEI REQUISITI AGGIORNATO: PORTALE "APPANE"
+Il seguente documento definisce i requisiti funzionali e di business per lo sviluppo del portale e-commerce "Appane", integrando l'analisi iniziale con le direttive emerse nel secondo e più recente incontro di allineamento 1, 2. In caso di sovrapposizione, le decisioni del secondo incontro hanno avuto la precedenza.
+1. Linee Guida Generali ed Esperienza Utente (UX/UI)
+* Stile Grafico: Il design deve comunicare semplicità, naturalezza e qualità. L'interfaccia deve richiamare la natura, sottolineando che i prodotti sono biologici, genuini e a "chilometro zero" 3. Vanno assolutamente evitati stili grafici freddi o asettici 3, 4.
+* Visibilità del Catalogo: Per evitare confusione nei clienti, il portale non deve mai mostrare l'intero catalogo storico dei prodotti (che includerebbe articoli fuori produzione), ma esclusivamente i prodotti attivi nel menù della settimana 4.
+* Visibilità Continua: Il sito web e il menù settimanale devono rimanere sempre visibili, anche al di fuori della finestra standard di ricezione ordini (da venerdì a mercoledì), per invogliare i clienti e massimizzare le vendite 1, 3.
+2. Requisiti Lato Front Office (Cliente)
+Le funzionalità accessibili agli utenti finali per l'esplorazione e l'acquisto 5, 6.
+2.1. Navigazione e Prodotti
+1. Categorie: I prodotti sono suddivisi in tre categorie principali 7-9:
+2. Pane: Venduto a pezzo intero (nessun peso specifico indicato) 9, 10.
+3. Pizze: Vendute a pezzo intero 9, 11.
+4. La Briocha: Nome specifico richiesto per la categoria croissant/brioche (rigorosamente senza farcitura) 1, 9, 11.
+5. Dettaglio Prodotto: Ogni articolo mostra un nome univoco, il prezzo e la "ricetta" (lista degli ingredienti semplici, es. "farina di segale") 9. Attualmente non è richiesta la gestione stringente degli allergeni o l'indicazione delle grammature 9, 12.
+2.2. Carrello e Checkout
+* Carrello: Possibilità di aggiungere prodotti, modificare le quantità e rimuovere articoli 4. Non devono essere presenti campi per note o richieste personalizzate sui singoli prodotti da parte del cliente 6, 13.
+* Tipologia Utenti: Il checkout è consentito sia agli utenti registrati (con dati precompilati) sia agli utenti "Guest" (ospiti), i quali dovranno inserire i propri dati di consegna e contatto al momento dell'ordine 4, 6.
+* Nessun Pagamento Online: La piattaforma non deve integrare alcun gateway di pagamento (carte di credito, PayPal, ecc.). I pagamenti avvengono esclusivamente di persona (contanti, POS) 1, 9, 12.
+2.3. Gestione Ordini Utente
+* Stato dell'Ordine: Il cliente ha a disposizione un'area (o vista) per monitorare lo stato del proprio ordine 4, 5.
+* Cancellazione: Il cliente può annullare autonomamente l'ordine entro una finestra temporale prestabilita (es. prima delle 00:00 di venerdì) 6, 7, 12.
+* Comunicazioni (No Chat): Non è prevista alcuna chat in tempo reale. Il cliente potrà unicamente leggere una "nota testuale" associata al suo ordine e compilata dall'amministratore 9, 12.
+3. Requisiti Lato Back Office (Amministratore)
+Funzionalità riservate alla gestione del portale da parte del panettiere/amministratore (es. "Signora Fane") 5, 9.
+3.1. Gestione Catalogo e Menù Settimanale
+* Creazione Menù: Requisito cruciale. L'amministratore deve poter comporre il menù della settimana in modo estremamente semplice, selezionando i prodotti da pubblicare partendo dal catalogo storico o dal menù della settimana precedente 1, 4.
+* Gestione Prodotti/Ricette: L'amministratore deve poter inserire nuovi prodotti in totale autonomia (nome, prezzo, ingredienti) senza l'intervento degli sviluppatori 4, 9. Deve inoltre poter modificare le ricette (ingredienti) dei prodotti già esistenti nel tempo 4.
+* Nessun Magazzino: Non è richiesta la gestione automatizzata delle giacenze o del magazzino 7, 14.
+3.2. Gestione Ordini e Comunicazione
+* Lista Ordini: Visualizzazione chiara di chi ha ordinato cosa 12.
+* Modifica e Note: L'amministratore non gestisce i reclami 7, ma può comunicare con il cliente inserendo una singola "nota" nell'ordine (es. "ti faccio tutto tranne la pizza per mancanza ingredienti" o orari di consegna) 9. L'admin può rifiutare o rimuovere un singolo prodotto dall'ordine se manca la materia prima 1, 3.
+3.3. Gestione Incassi (Sconti Manuali)
+* Inserimento Incassi: Poiché gli sconti vengono applicati "a mano" di persona (es. far pagare 30€ invece di 32€), il sistema deve permettere all'amministratore di digitare manualmente l'importo effettivamente incassato al momento della consegna 9.
+* Reportistica: Generazione di un riepilogo mensile delle vendite e degli incassi reali 5, 9.
+3.4. Gestione Utenti
+* L'amministratore deve avere accesso all'anagrafica di tutti gli utenti registrati e dei clienti che hanno ordinato, con la possibilità di modificarne i dati in caso di errori (es. indirizzo errato) 9.
+4. Logiche di Sistema Core (Business Logic)
+4.1. Regole di Consegna e Controllo CAPLa validità dell'ordine si basa unicamente sull'indirizzo di consegna inserito, non sulla residenza anagrafica dell'utente 1, 4. Il controllo si basa su CAP a 5 cifre 4:
+* CAP Accettato: Se il CAP di consegna inizia con "34" (Trieste e dintorni), l'ordine viene accettato in automatico dal sistema 4.
+* CAP Fuori Zona (Utente Registrato): Se un utente con account ordina fuori zona (es. CAP "33..."), l'ordine viene accettato dal sistema ma posto in stato "Da Confermare". L'admin valuterà e comunicherà l'esito tramite la "nota". Una volta confermato dall'admin, lo stato "Da Confermare" scompare 4.
+* CAP Fuori Zona (Utente Guest): Se un utente non registrato tenta di ordinare fuori zona, l'ordine viene bloccato e posto in stato "Rifiutato" 4.
+4.2. Ordini "Fuori Finestra" o "Fuori Menù"
+* La finestra standard prevede la pubblicazione mercoledì e la chiusura degli ordini venerdì a mezzanotte 14.
+* Se un cliente, trovando il sito sempre attivo, effettua ordini al di fuori di questa finestra o basandosi su un menù precedente, il sistema li gestirà tramite notifiche all'amministratore 1, 3.
+* L'amministratore valuterà questi ordini "anomali" in base alle proprie disponibilità di materie prime (es. farina) e deciderà manualmente se accettarli o rifiutarli 1, 3.
